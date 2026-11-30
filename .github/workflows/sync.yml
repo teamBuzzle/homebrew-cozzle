@@ -1,0 +1,21 @@
+name: sync
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/sync.sh
+      - name: Commit
+        run: |
+          git diff --quiet && exit 0
+          v=$(grep -o 'version "[0-9.]*"' Casks/cozzle.rb | grep -o '[0-9.]*')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "cozzle $v"
+          git push
