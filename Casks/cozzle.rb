@@ -15,20 +15,22 @@ cask "cozzle" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "cozzle.app"
 
   # The app is ad-hoc signed (no paid Developer ID), so drop the download quarantine flag
   # the same way the install script does; otherwise macOS refuses to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/cozzle.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/cozzle.app"],
+        writable_paths: ["cozzle.app"],
+        writable_base:  :appdir
   end
 
   zap trash: [
-    "~/.config/cozzle",
     "~/.cache/cozzle",
+    "~/.config/cozzle",
     "~/.local/state/cozzle",
   ]
 end
