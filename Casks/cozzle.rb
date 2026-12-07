@@ -1,9 +1,9 @@
 cask "cozzle" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.19.2"
-  sha256 arm:   "7d6820e5e05e24b68fe4e3f0971a88232ba802e157dcde530a61a2904216c1db",
-         intel: "d2aa4be0abf0694dc2a6cc940b771648c8ea0758ebe4633f3aec721c236094d8"
+  version "0.20.0"
+  sha256 arm:   "a14626e900a3ce4cd9e16c444782953093b747fae3aa000700f1b76ac717beac",
+         intel: "0583f524056dc710716d52651b8399646fe2ca221f2840c349142e919535628b"
 
   url "https://github.com/teamBuzzle/cozzle/releases/download/v#{version}/cozzle-v#{version}-macos-#{arch}.zip"
   name "cozzle"
